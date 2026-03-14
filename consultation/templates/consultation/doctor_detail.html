@@ -1,0 +1,32 @@
+{% extends 'consultation/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center" data-aos="fade-up">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <div class="text-center mb-4">
+                {% if doctor.profile_pic %}
+                    <img src="{{ doctor.profile_pic.url }}" class="rounded-circle mb-3" width="120" height="120" style="object-fit: cover;">
+                {% else %}
+                    <div class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 120px; height: 120px; font-size: 2.5rem;">{{ doctor.user.first_name|first }}{{ doctor.user.last_name|first }}</div>
+                {% endif %}
+                <h2 class="mb-1">Dr. {{ doctor.user.get_full_name }}</h2>
+                <p class="text-success fw-bold">{{ doctor.specialization }}</p>
+                {% if doctor.location %}
+                    <p class="text-muted small"><i class="bi bi-geo-alt-fill"></i> {{ doctor.location }}</p>
+                {% endif %}
+                <p class="small">{{ doctor.experience_years }} Years Experience 
+                    {% if doctor.rating %}
+                        &#9733;{{ doctor.rating }}
+                    {% endif %}
+                </p>
+            </div>
+            <p>{{ doctor.bio }}</p>
+            <div class="d-flex justify-content-between mt-4">
+                <a href="{% url 'book_appointment' doctor.id %}" class="btn btn-primary">Book Appointment</a>
+                <a href="{% url 'doctor_list' %}" class="btn btn-outline-secondary">Back to list</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

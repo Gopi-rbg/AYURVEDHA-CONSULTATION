@@ -1,0 +1,133 @@
+{% extends 'consultation/base.html' %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm text-center" data-aos="fade-in" style="background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1000') center/cover;">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold text-success">Ancient Wisdom for Modern Health</h1>
+        <p class="col-md-8 fs-4 mx-auto text-dark">Consult with certified Ayurveda practitioners and join our community of wellness seekers.</p>
+        <a href="{% url 'doctor_list' %}" class="btn btn-primary btn-lg px-4 gap-3">Book a Consultation</a>
+        <a href="{% url 'question_list' %}" class="btn btn-outline-secondary btn-lg px-4">Community Q&A</a>
+    </div>
+</div>
+
+
+<!-- ayurvedic quick remedy section -->
+<div class="container mt-4" data-aos="fade-up">
+    <div class="card mb-4 p-4" data-aos="zoom-in">
+        <h3>Quick Ayurvedic Remedy</h3>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="symptoms" class="form-label">Describe your symptoms (e.g., headache, cold):</label>
+                <input type="text" class="form-control" id="symptoms" name="symptoms" placeholder="e.g., headache, cold">
+            </div>
+            <button type="submit" class="btn btn-success">Get Remedy</button>
+        </form>
+        {% if remedy_list %}
+            <div class="mt-3">
+                <h5>Suggested Remedy:</h5>
+                <ul>
+                    {% for item in remedy_list %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+                <p class="text-muted small">{{ disclaimer }}</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <h3 class="mb-4">Our Top Doctors</h3>
+        {% for doctor in doctors %}
+            <div class="card mb-3 p-3" data-aos="fade-up">
+                <div class="d-flex align-items-center">
+                    {% if doctor.profile_pic %}
+                        <img src="{{ doctor.profile_pic.url }}" class="rounded-circle me-3" width="60" height="60">
+                    {% else %}
+                        <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">DR</div>
+                    {% endif %}
+                    <div>
+                        <h5 class="mb-0">Dr. {{ doctor.user.get_full_name }}</h5>
+                        <p class="text-success small mb-1">{{ doctor.specialization }}</p>
+                        {% if doctor.location %}
+                            <p class="text-muted small mb-1"><i class="bi bi-geo-alt-fill"></i> {{ doctor.location }}</p>
+                        {% endif %}
+                        <p class="text-muted mb-0 small">{{ doctor.experience_years }} years exp.
+                            {% if doctor.rating %}
+                                &#9733;{{ doctor.rating }}
+                            {% endif %}
+                        </p>
+                    </div>
+                    <div class="ms-auto d-flex flex-column gap-1">
+                        <a href="{% url 'doctor_detail' doctor.id %}" class="btn btn-sm btn-outline-success">Profile</a>
+                        <a href="{% url 'book_appointment' doctor.id %}" class="btn btn-sm btn-success">Book</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>No doctors registered yet.</p>
+        {% endfor %}
+    </div>
+    <div class="col-md-6">
+        <h3 class="mb-4">Recent Questions</h3>
+        {% for question in questions %}
+            <div class="card mb-3 p-3" data-aos="fade-up">
+                <h5><a href="{% url 'question_detail' question.pk %}" class="text-decoration-none text-dark">{{ question.title }}</a></h5>
+                <p class="text-muted small">Asked by {{ question.user.username }} • {{ question.created_at|timesince }} ago</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge bg-light text-dark border">{{ question.answers.count }} Answers</span>
+                    <a href="{% url 'question_detail' question.pk %}" class="btn btn-sm btn-link text-success p-0">View Detail</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>No questions yet. <a href="{% url 'ask_question' %}">Be the first to ask!</a></p>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Additional homepage sections -->
+<div class="container mt-5" data-aos="fade-up">
+    <h3 class="mb-4">Ayurvedic Services</h3>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-3 p-3">
+                <h5>Panchakarma</h5>
+                <p>Rejuvenating detox therapies to balance your doshas.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-3 p-3">
+                <h5>Diet Consultation</h5>
+                <p>Personalized meal plans based on your constitution.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-3 p-3">
+                <h5>Lifestyle Therapy</h5>
+                <p>Guidance on daily routines, sleep, and mental wellness.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5" data-aos="fade-up">
+    <h3 class="mb-4">Health Articles</h3>
+    <ul>
+        <li><a href="#" class="text-decoration-none">Ayurveda for digestion</a></li>
+        <li><a href="#" class="text-decoration-none">Natural immunity boosters</a></li>
+    </ul>
+</div>
+
+<div class="container mt-5" data-aos="fade-up">
+    <h3 class="mb-4">Testimonials</h3>
+    <div class="card p-3 mb-3">
+        "Thanks to AyurvedaCare I finally found relief from chronic fatigue!"<br><small>- Priya</small>
+    </div>
+    <div class="card p-3 mb-3">
+        "The doctors are knowledgeable and caring. Highly recommend."<br><small>- Anand</small>
+    </div>
+</div>
+
+{% endblock %}

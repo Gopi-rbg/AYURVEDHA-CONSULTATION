@@ -1,0 +1,162 @@
+/* Global CSS for AyurvedaCare */
+
+/* General Styles */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f4f8f4; /* Light background */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #2e7d32 !important; /* Primary color */
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: #fff !important;
+}
+
+.nav-link {
+    color: #fff !important;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.nav-link:hover {
+    background-color: #1b5e20; /* Hover color */
+    color: #fff !important;
+}
+
+.nav-link.active {
+    font-weight: bold;
+    background-color: #1b5e20; /* Active color */
+    border-radius: 0.25rem;
+    color: #fff !important;
+}
+
+/* Buttons */
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-primary, .btn-success, .btn-outline-success {
+    background-color: #2e7d32; /* Primary color */
+    border: none;
+    color: #fff;
+}
+
+.btn-primary:hover, .btn-success:hover, .btn-outline-success:hover {
+    background-color: #1b5e20; /* Hover color */
+    color: #fff;
+}
+
+.btn:focus {
+    outline: none;
+    background-color: #1b5e20;
+    color: #fff;
+}
+
+.btn:active, .btn.active {
+    background-color: #1b5e20;
+    color: #fff;
+    transform: scale(0.97);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+.btn .ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    background: rgba(255,255,255,0.6);
+    animation: ripple-effect 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple-effect {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Forms */
+.form-control {
+    border-radius: 0.5rem;
+    border: 1px solid #ddd;
+    padding: 0.75rem;
+}
+
+.form-control:focus {
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 0.2rem rgba(46, 125, 50, 0.25);
+}
+
+.btn[type="submit"] {
+    width: 100%;
+    padding: 0.75rem;
+}
+
+/* Cards */
+.card {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Doctor Cards */
+.doctor-card {
+    margin-bottom: 1rem;
+}
+
+.doctor-card img {
+    border-radius: 50%;
+}
+
+/* Community Q&A */
+.question-card {
+    margin-bottom: 1rem;
+}
+
+/* Page Containers */
+.container {
+    max-width: 1200px;
+}
+
+.hero-section {
+    background: linear-gradient(rgba(46,125,50,0.8), rgba(46,125,50,0.8)), url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1000') center/cover;
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+}
+
+/* Footer */
+footer {
+    background-color: #f4f8f4;
+    color: #333;
+    padding: 2rem 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 50px 0;
+    }
+    .card {
+        margin-bottom: 1rem;
+    }
+}

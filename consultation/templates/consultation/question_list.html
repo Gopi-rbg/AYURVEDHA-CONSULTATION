@@ -1,0 +1,38 @@
+{% extends 'consultation/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Community Q&A</h2>
+    <a href="{% url 'ask_question' %}" class="btn btn-primary">Ask a Question</a>
+</div>
+
+{% for question in questions %}
+    <div class="card mb-4 p-4 shadow-sm border-0">
+        <h4 class="mb-2"><a href="{% url 'question_detail' question.pk %}" class="text-decoration-none text-dark">{{ question.title }}</a></h4>
+        <p class="text-muted small">Asked by <strong>{{ question.user.username }}</strong> on {{ question.created_at|date }}</p>
+        <p class="mb-3">{{ question.content|truncatewords:30 }}</p>
+        <div class="d-flex justify-content-between align-items-center border-top pt-3 mt-2">
+            <div>
+                <span class="badge bg-light text-dark border">{{ question.answers.count }} Answers</span>
+                {% with doctor_answers=question.answers.filter.is_doctor_answer %}
+                    {% if doctor_answers %}
+                        <span class="badge bg-success-subtle text-success border border-success-subtle ms-2">Doctor Answered</span>
+                    {% endif %}
+                {% endwith %}
+            </div>
+            <a href="{% url 'question_detail' question.pk %}" class="btn btn-sm btn-outline-success">View Details</a>
+        </div>
+    </div>
+{% empty %}
+    <div class="text-center py-5">
+        <p class="text-muted">No questions yet. Be the first to ask!</p>
+        <p class="fw-bold">Example questions you could ask:</p>
+        <ul class="list-unstyled">
+            <li>• What is the best Ayurvedic remedy for acidity?</li>
+            <li>• How to improve digestion naturally?</li>
+            <li>• Which herbs help joint pain?</li>
+        </ul>
+        <a href="{% url 'ask_question' %}" class="btn btn-primary btn-lg mt-3">Ask a Question</a>
+    </div>
+{% endfor %}
+{% endblock %}

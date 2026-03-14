@@ -1,0 +1,20 @@
+{% extends 'consultation/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h2 class="text-center mb-4">Ask the Community</h2>
+            <form method="post">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary w-100">Post Question</button>
+                    <a href="{% url 'question_list' %}" class="btn btn-link w-100 mt-2">Back to Community Q&A</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'consultation/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card p-5 shadow-sm border-0 bg-white mb-5">
+            <h1 class="h2 mb-2">{{ question.title }}</h1>
+            <p class="text-muted small border-bottom pb-3 mb-4">Asked by <strong>{{ question.user.username }}</strong> on {{ question.created_at|date:"F d, Y" }}</p>
+            <div class="lead" style="white-space: pre-line;">{{ question.content }}</div>
+        </div>
+
+        <h3 class="mb-4">{{ answers.count }} Answers</h3>
+        
+        {% for answer in answers %}
+            <div class="card p-4 mb-4 shadow-sm border-0 {% if answer.is_doctor_answer %}border-start border-4 border-success bg-light{% endif %}">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="mb-0">
+                        {% if answer.is_doctor_answer %}
+                            Dr. {{ answer.user.get_full_name }} <span class="badge bg-success ms-2">Certified Expert</span>
+                        {% else %}
+                            {{ answer.user.username }}
+                        {% endif %}
+                    </h5>
+                    <span class="text-muted small">{{ answer.created_at|timesince }} ago</span>
+                </div>
+                <div style="white-space: pre-line;">{{ answer.content }}</div>
+            </div>
+        {% empty %}
+            <p class="text-muted mb-5">No answers yet. Share your thoughts!</p>
+        {% endfor %}
+
+        {% if user.is_authenticated %}
+            <div class="card p-4 shadow-sm border-0 mt-5">
+                <h4 class="mb-3">Your Answer</h4>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-primary mt-3 px-5">Post Answer</button>
+                </form>
+            </div>
+        {% else %}
+            <div class="alert alert-info mt-5">Please <a href="{% url 'login' %}">login</a> to post an answer.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

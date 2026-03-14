@@ -1,0 +1,18 @@
+{% extends 'consultation/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card p-4">
+            <h2 class="text-center mb-4 text-success">Register as a Certified Doctor</h2>
+            <p class="text-center text-muted">Join our community of experts and help people find their path to wellness.</p>
+            <form method="post">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <button type="submit" class="btn btn-success w-100 mt-3">Complete Doctor Profile</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
