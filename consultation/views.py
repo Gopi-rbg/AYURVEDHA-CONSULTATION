@@ -44,6 +44,10 @@ def home(request):
     })
 
 
+def about(request):
+    return render(request, 'consultation/about.html')
+
+
 def doctor_detail(request, doctor_id):
     doctor = get_object_or_404(Doctor, id=doctor_id)
     return render(request, 'consultation/doctor_detail.html', {'doctor': doctor})

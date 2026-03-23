@@ -8,7 +8,7 @@ class Doctor(models.Model):
     experience_years = models.IntegerField()
     consultation_fee = models.DecimalField(max_digits=10, decimal_places=2)
     # new fields for enhanced profile
-    rating = models.DecimalField(max_digits=2, decimal_places=1, default=0.0)
+    rating = models.DecimalField(max_digits=3, decimal_places=1, default=0.0)
     location = models.CharField(max_length=200, blank=True)
     profile_pic = models.ImageField(upload_to='doctors/', null=True, blank=True)
 

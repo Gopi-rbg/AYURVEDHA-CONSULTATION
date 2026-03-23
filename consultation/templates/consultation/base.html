@@ -21,6 +21,7 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a></li>
                     <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'doctor_list' %}active{% endif %}" href="{% url 'doctor_list' %}">Doctors</a></li>
                     <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'question_list' %}active{% endif %}" href="{% url 'question_list' %}">Community Q&A</a></li>
                 </ul>
@@ -72,6 +73,7 @@
                 <div class="col-md-4">
                     <h5>Quick Links</h5>
                     <ul class="list-unstyled">
+                        <li><a href="{% url 'about' %}">About</a></li>
                         <li><a href="{% url 'doctor_list' %}">Doctors</a></li>
                         <li><a href="{% url 'question_list' %}">Community Q&A</a></li>
                         <li><a href="{% url 'my_appointments' %}">Appointments</a></li>
